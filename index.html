@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>جدول المناوبات والإجازات</title>
+<title>جدول المناوبات</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -64,14 +64,6 @@ body::after{
   -webkit-background-clip:text;background-clip:text;color:transparent;
   font-weight:800;
 }
-.back-link{
-  display:inline-flex;align-items:center;gap:5px;
-  color:var(--muted);text-decoration:none;font-size:12.5px;font-weight:700;
-  background:#00000030;border:1px solid var(--panel-brd);
-  padding:6px 13px;border-radius:999px;transition:.2s;
-}
-.back-link:hover{color:var(--gold);border-color:var(--gold-soft);}
-
 .sec-title{
   margin:30px 0 12px;display:flex;align-items:center;gap:10px;
   font-size:16px;font-weight:700;color:var(--gold);
@@ -93,44 +85,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
 @media(max-width:480px){
   body{padding:16px 10px 44px;}
 }
-
-/* ===================== الصفحة الرئيسية ===================== */
-#view-home{
-  display:flex;align-items:center;justify-content:center;
-  min-height:100vh;padding:24px;
-  --panel:rgba(255,255,255,.07);
-  --panel-brd:rgba(255,255,255,.14);
-}
-#view-home .menu{
-  display:grid;grid-template-columns:1fr 1fr;gap:20px;
-  width:100%;max-width:620px;
-}
-@media(max-width:520px){#view-home .menu{grid-template-columns:1fr;}}
-#view-home .box{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
-  background:var(--panel);border:1px solid var(--panel-brd);
-  border-radius:24px;padding:42px 20px;
-  backdrop-filter:blur(16px);
-  box-shadow:0 16px 38px #00000055;
-  text-decoration:none;color:var(--text);
-  transition:.25s;
-}
-#view-home .box:hover{
-  transform:translateY(-4px);
-  border-color:var(--gold-soft);
-  box-shadow:0 20px 44px #00000066, 0 0 0 1px var(--gold-soft);
-}
-#view-home .box .icon{
-  width:60px;height:60px;border-radius:18px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:28px;
-  background:linear-gradient(135deg,var(--gold),#d89b2d);
-  box-shadow:0 8px 20px #f2c14e35;
-}
-#view-home .box .icon.alt{background:linear-gradient(135deg,#6366f1,#4338ca);box-shadow:0 8px 20px #6366f140;}
-#view-home .box h2{margin:0;font-size:17px;font-weight:800;}
-#view-home .box p{margin:0;font-size:11.5px;color:var(--muted);}
-#view-home footer{position:fixed;bottom:16px;left:0;right:0;margin-top:0;}
 
 /* ===================== جدول المناوبات ===================== */
 #view-shifts .wrap{max-width:900px;margin:0 auto;}
@@ -190,11 +144,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
   box-shadow:0 0 10px #fff,0 0 18px var(--gold);transform:translate(-50%,-50%);
   transition:left .3s;z-index:2;
 }
-#view-shifts .now-mark::after{
-  content:"الآن";position:absolute;bottom:13px;left:50%;transform:translateX(-50%);
-  font-size:9.5px;background:var(--gold);color:#20160a;padding:2px 7px;border-radius:999px;
-  font-weight:800;white-space:nowrap;
+#view-shifts .now-mark .now-tip{
+  position:absolute;bottom:13px;left:50%;transform:translateX(-50%);
+  font-size:9.5px;background:var(--gold);color:#20160a;padding:3px 8px;border-radius:999px;
+  font-weight:800;white-space:nowrap;display:flex;gap:4px;
 }
+#view-shifts .now-mark .now-tip b{font-weight:800;}
 
 #view-shifts .now-next{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;}
 @media(max-width:520px){#view-shifts .now-next{grid-template-columns:1fr;}}
@@ -311,171 +266,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
   #view-shifts .cal-card{padding:12px;}
 }
 
-/* ===================== الإجازات ===================== */
-#view-vacations .wrap{max-width:560px;margin:0 auto;}
-
-#view-vacations .hero h1{font-size:clamp(19px,4vw,24px);}
-
-#view-vacations .sec-title{margin:26px 0 12px;font-size:15.5px;}
-
-#view-vacations .group-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
-@media(max-width:420px){#view-vacations .group-grid{grid-template-columns:repeat(2,1fr);gap:8px;}}
-#view-vacations .group-card{
-  background:var(--panel);border:1px solid var(--panel-brd);border-radius:16px;
-  padding:16px 8px;text-align:center;cursor:pointer;transition:.2s;backdrop-filter:blur(14px);
-}
-#view-vacations .group-card:hover{border-color:var(--gold-soft);transform:translateY(-2px);}
-#view-vacations .group-card.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold-soft);}
-#view-vacations .group-card .letter{
-  width:38px;height:38px;border-radius:12px;margin:0 auto 7px;
-  display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;
-  background:linear-gradient(135deg,#6366f1,#4338ca);
-}
-#view-vacations .group-card .tag{font-size:11px;color:var(--muted);}
-
-#view-vacations .panel{
-  background:var(--panel);border:1px solid var(--panel-brd);
-  border-radius:18px;padding:18px 20px;backdrop-filter:blur(16px);
-  box-shadow:0 14px 34px #00000045;
-}
-#view-vacations .soon{text-align:center;padding:26px 10px;color:var(--muted);font-size:14px;}
-#view-vacations .soon .big{font-size:30px;margin-bottom:10px;}
-
-#view-vacations label{display:block;font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:7px;}
-#view-vacations input[type=number]{
-  width:100%;background:#0d1528cc;border:1px solid var(--panel-brd);color:var(--text);
-  padding:10px 14px;border-radius:12px;font-family:'Cairo',sans-serif;font-size:14px;color-scheme:dark;
-}
-
-#view-vacations .mini-jump{display:flex;gap:6px;margin-bottom:10px;}
-#view-vacations .mini-jump select,
-#view-vacations .mini-jump input[type=number]{
-  background:#0d1528cc;border:1px solid var(--panel-brd);color:var(--text);
-  border-radius:9px;font-family:'Cairo',sans-serif;font-size:11.5px;padding:7px 4px;
-  text-align:center;color-scheme:dark;min-width:0;
-}
-#view-vacations .mini-jump select{flex:0 0 46%;text-align-last:center;cursor:pointer;}
-#view-vacations .mini-jump input[type=number]{flex:1;}
-#view-vacations .mini-jump input[type=number]::-webkit-inner-spin-button{opacity:0;}
-#view-vacations .mini-jump button{
-  flex:0 0 36px;background:linear-gradient(135deg,var(--gold),#d89b2d);border:none;color:#20160a;
-  border-radius:9px;cursor:pointer;font-size:13px;font-weight:800;
-}
-
-#view-vacations .mini-cal{
-  background:var(--cal-bg);border:1px solid var(--cal-brd);border-radius:20px;padding:16px;
-  box-shadow:0 14px 32px #00000050;
-}
-#view-vacations .mini-cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
-#view-vacations .mini-cal-nav button{
-  background:#ffffff14;border:1px solid #ffffff22;color:#fff;
-  width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:14px;transition:.18s;
-}
-#view-vacations .mini-cal-nav button:hover{background:var(--gold-soft);color:var(--gold);border-color:var(--gold-soft);}
-#view-vacations .mini-cal-nav .label{font-size:13.5px;font-weight:800;color:#fff;}
-#view-vacations .mini-week-row{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:5px;}
-#view-vacations .mini-week-row div{text-align:center;font-size:10px;color:var(--cal-muted);font-weight:600;white-space:nowrap;overflow:hidden;}
-#view-vacations .mini-days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
-#view-vacations .mini-day{
-  aspect-ratio:1;border-radius:10px;background:transparent;border:1px solid transparent;
-  display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;
-  color:var(--cal-text);cursor:pointer;transition:.15s;
-}
-#view-vacations .mini-day.empty{background:transparent;border:none;cursor:default;}
-#view-vacations .mini-day:not(.empty):not(.disabled):hover{background:#ffffff12;}
-#view-vacations .mini-day.today{border-color:var(--gold);color:var(--gold);font-weight:800;}
-#view-vacations .mini-day.selected{background:var(--gold);color:#20160a;border-color:var(--gold);font-weight:800;}
-#view-vacations .mini-day.disabled{opacity:.22;cursor:not-allowed;}
-
-#view-vacations .mini-cal-actions{display:flex;gap:8px;margin-top:14px;}
-#view-vacations .mini-cal-actions button{
-  flex:1;padding:11px;border-radius:13px;font-weight:800;font-size:13px;cursor:pointer;border:none;
-  font-family:'Cairo',sans-serif;
-}
-#view-vacations .mini-cal-actions .cancel{background:#ffffff14;color:#fff;}
-#view-vacations .mini-cal-actions .cancel:hover{background:#ffffff22;}
-#view-vacations .mini-cal-actions .today-btn{background:linear-gradient(135deg,var(--gold),#d89b2d);color:#20160a;}
-#view-vacations .mini-cal-actions .today-btn:hover{filter:brightness(1.06);}
-
-#view-vacations .date-toggle{padding:10px 14px;font-size:13.5px;}
-#view-vacations .date-toggle .arrow{font-size:11px;}
-#view-vacations .mini-cal-pop{margin-top:10px;}
-
-#view-vacations .sug-toggle{
-  display:block;width:100%;margin-top:14px;
-  background:#0d152875;border:1px solid var(--panel-brd);color:var(--gold);
-  font-weight:700;font-size:12.5px;padding:9px 14px;border-radius:12px;cursor:pointer;
-  font-family:'Cairo',sans-serif;transition:.18s;
-}
-#view-vacations .sug-toggle:hover{border-color:var(--gold-soft);}
-#view-vacations .sug-wrap{margin-top:12px;}
-#view-vacations .sug-label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:8px;}
-#view-vacations .sug-list{display:flex;flex-direction:column;gap:8px;}
-#view-vacations .sug-chip{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  background:#0d152875;border:1px solid var(--panel-brd);border-radius:12px;
-  padding:9px 14px;cursor:pointer;transition:.18s;font-size:12.5px;
-}
-#view-vacations .sug-chip:hover{border-color:var(--gold-soft);background:var(--gold-soft);}
-#view-vacations .sug-chip b{font-weight:800;}
-#view-vacations .sug-chip span{color:var(--muted);font-size:11px;}
-
-#view-vacations .search-btn{
-  width:100%;margin-top:16px;
-  background:linear-gradient(135deg,var(--gold),#d89b2d);border:none;color:#20160a;
-  font-weight:800;font-size:14px;padding:12px 14px;border-radius:12px;cursor:pointer;
-  font-family:'Cairo',sans-serif;
-}
-#view-vacations .search-btn:hover{filter:brightness(1.07);}
-#view-vacations .result-hint{text-align:center;color:var(--muted);font-size:12.5px;padding:14px 0;}
-
-#view-vacations .result{margin-top:18px;padding-top:16px;border-top:1px dashed var(--panel-brd);}
-#view-vacations .result .row{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:11px 14px;border-radius:12px;margin-bottom:8px;background:#00000030;
-}
-#view-vacations .result .row .k{font-size:12.5px;color:var(--muted);font-weight:700;display:block;margin-bottom:6px;}
-#view-vacations .result .row .v{font-size:13.5px;font-weight:800;text-align:left;}
-#view-vacations .result .row .v small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;}
-#view-vacations .tagpill{
-  display:inline-block;font-size:11px;font-weight:800;
-  padding:4px 10px;border-radius:999px;
-}
-
-@media(max-width:480px){
-  #view-vacations .hero{padding:14px 16px;}
-  #view-vacations .panel{padding:16px 14px;}
-  #view-vacations .mini-day{font-size:10px;}
-  #view-vacations .mini-week-row div{font-size:8.5px;}
-  #view-vacations .mini-jump select,
-  #view-vacations .mini-jump input[type=number]{font-size:10.5px;padding:6px 3px;}
-  #view-vacations .mini-jump button{flex-basis:32px;}
-}
 </style>
 </head>
 <body>
 
-<div id="view-home" class="view">
-  <div class="menu">
-    <a class="box" href="#shifts">
-      <div class="icon">📅</div>
-      <h2>جدول المناوبات</h2>
-      <p>أ · ب · ج — الوقت الحالي والتقويم</p>
-    </a>
-    <a class="box" href="#vacations">
-      <div class="icon alt">🏖️</div>
-      <h2>الإجازات</h2>
-      <p>تخطيط وحساب مواعيد الإجازة</p>
-    </a>
-  </div>
-  <footer>© 2026 جميع الحقوق محفوظة- تصميم وتطوير : أنهار الحمداني</footer>
-</div>
-
-<div id="view-shifts" class="view" style="display:none;">
+<div id="view-shifts" class="view">
 <div class="wrap">
 
   <div class="hero">
-    <a class="back-link" href="#home">↩ الرئيسية</a>
     <h1>جدول المناوبات</h1>
     <div class="pills">
       <span class="g" id="todayPillG"></span>
@@ -485,10 +283,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
   <div class="timeline-card sec-gap">
     <div class="thin-track" id="thinTrack">
       <div class="line"></div>
-      <div class="tick" style="left:0%"><span>6 صباح</span></div>
-      <div class="tick" style="left:33.33%"><span>2 مسائي</span></div>
-      <div class="tick" style="left:66.66%"><span>10 ليلي</span></div>
-      <div class="now-mark" id="nowMark"></div>
+      <div class="tick" style="left:0%"><span>الشفت الصباحي</span></div>
+      <div class="tick" style="left:33.33%"><span>الشفت المسائي</span></div>
+      <div class="tick" style="left:66.66%"><span>الشفت الليلي</span></div>
+      <div class="now-mark" id="nowMark">
+        <span class="now-tip"><b>الآن</b><span id="liveTime"></span><span id="liveAmPm"></span></span>
+      </div>
     </div>
     <div class="now-next" id="nowNext"></div>
   </div>
@@ -534,44 +334,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
 </div>
 </div>
 
-<div id="view-vacations" class="view" style="display:none;">
-<div class="wrap">
-
-  <div class="hero">
-    <a class="back-link" href="#home">↩ الرئيسية</a>
-    <h1>الإجازات</h1>
-  </div>
-
-  <div class="sec-title"><span>اختر المناوبة</span><span class="line"></span></div>
-  <div class="group-grid" id="groupGrid"></div>
-
-  <div class="sec-title"><span>تفاصيل الإجازة</span><span class="line"></span></div>
-  <div class="panel" id="panel">
-    <div class="soon"><div class="big">👆</div>اختر مناوبتك أولًا من الأعلى</div>
-  </div>
-
-  <footer>© 2026 جميع الحقوق محفوظة- تصميم وتطوير : أنهار الحمداني</footer>
-</div>
-</div>
-
-<script>
-/* ===================== راوتر التنقل بين الصفحات ===================== */
-(function(){
-  var views = ['home','shifts','vacations'];
-  function showView(name){
-    if(views.indexOf(name) === -1) name = 'home';
-    views.forEach(function(v){
-      document.getElementById('view-'+v).style.display = (v===name) ? (v==='home' ? 'flex' : 'block') : 'none';
-    });
-    window.scrollTo(0,0);
-  }
-  window.addEventListener('hashchange', function(){
-    showView(location.hash.replace('#',''));
-  });
-  showView(location.hash.replace('#',''));
-})();
-</script>
-
 <script>
 /* ===================== جدول المناوبات (منطق خاص) ===================== */
 (function(){
@@ -612,7 +374,7 @@ function onDutyTeam(date){
 }
 
 const GROUP_ORDINAL = {0:'الأولى', 1:'الثانية', 2:'الثالثة'};
-const PHASE_FEM = {'صباح':'صباحية', 'ظهر':'مسائية', 'ليل':'ليلية'};
+const PHASE_FEM = {'صباح':'الصباحية', 'ظهر':'المسائية', 'ليل':'الليلية'};
 
 function currentPhaseIdx(date){
   const h = date.getHours();
@@ -678,6 +440,16 @@ function currentSegmentIndex(){
   const todaySixAM = new Date(base.getFullYear(), base.getMonth(), base.getDate(), 6,0,0);
   const diffMin = (now - todaySixAM) / 60000;
   return Math.floor(diffMin / 480);
+}
+
+function renderClock(){
+  const now = nowRiyadh();
+  let h = now.getHours();
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const ampm = h < 12 ? 'ص' : 'م';
+  h = h % 12; if(h === 0) h = 12;
+  document.getElementById('liveTime').textContent = `${h}:${m}`;
+  document.getElementById('liveAmPm').textContent = ampm;
 }
 
 function renderTimeline(){
@@ -898,416 +670,12 @@ document.getElementById('todayBtn').addEventListener('click', ()=>{
 
 renderDutyCards();
 renderTimeline();
+renderClock();
 renderTeamSelect();
 initCalendarToToday();
 renderCalendar();
 setInterval(()=>{ renderTimeline(); renderDutyCards(); }, 60000);
-})();
-</script>
-
-<script>
-/* ===================== الإجازات (منطق خاص) ===================== */
-(function(){
-const EPOCH  = new Date(2026, 9, 6);
-const SWITCH = new Date(2026, 9, 12);
-
-function nowRiyadh(){
-  const fmt = new Intl.DateTimeFormat('en-US', {
-    timeZone:'Asia/Riyadh', year:'numeric', month:'2-digit', day:'2-digit',
-    hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false
-  });
-  const o = {};
-  fmt.formatToParts(new Date()).forEach(p=>{ if(p.type!=='literal') o[p.type]=p.value; });
-  return new Date(+o.year, +o.month-1, +o.day, (+o.hour)%24, +o.minute, +o.second);
-}
-
-const PHASE_COLOR = {
-  'ظهر':  {c:'var(--c-day)',   bg:'var(--c-day-bg)'},
-  'ليل':  {c:'var(--c-night)', bg:'var(--c-night-bg)'},
-  'أوف':  {c:'var(--c-off)',   bg:'var(--c-off-bg)'},
-  'صباح': {c:'var(--c-morn)',  bg:'var(--c-morn-bg)'}
-};
-
-function stripTime(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
-function diffDays(d){ return Math.round((stripTime(d) - EPOCH) / 86400000); }
-function mod9(n){ return ((n % 9) + 9) % 9; }
-
-function phaseFromPos(p){
-  if(p < 3) return {phase:'ظهر', day:p+1};
-  if(p < 6) return {phase:'ليل', day:p-3+1};
-  return {phase:'أوف', day:p-6+1};
-}
-
-function getDaySchedule(date){
-  const d = stripTime(date);
-  const dd = diffDays(d);
-  const afterSwitch = d.getTime() >= SWITCH.getTime();
-  const slot2Group = afterSwitch ? 'ج' : 'ب';
-  const fixedGroup = afterSwitch ? 'ب' : 'ج';
-
-  const a    = phaseFromPos(mod9(dd + 0));
-  const s2   = phaseFromPos(mod9(dd + 3));
-  const offd = phaseFromPos(mod9(dd + 6));
-
-  const result = {};
-  result['أ'] = a;
-  result[slot2Group] = s2;
-  result[fixedGroup] = {phase:'صباح', day:null, fixed:true};
-  result['د'] = offd;
-  return result;
-}
-
-function addDays(date, n){ const d=stripTime(date); return new Date(d.getFullYear(), d.getMonth(), d.getDate()+n); }
-
-function findOhrStarts(group, fromDate, count, limitDate){
-  const results = [];
-  let d = stripTime(fromDate);
-  let guard = 0;
-  while(results.length < count && guard < 500){
-    if(limitDate && d.getTime() > limitDate.getTime()) break;
-    const info = getDaySchedule(d)[group];
-    if(!info.fixed && info.phase === 'ظهر' && info.day === 1) results.push(new Date(d));
-    d = addDays(d, 1);
-    guard++;
-  }
-  return results;
-}
-
-const GROUP_BOUNDS = {
-  'أ': {min:null, max:null},
-  'د': {min:null, max:null},
-  'ب': {min:null, max:addDays(SWITCH,-1)},
-  'ج': {min:SWITCH, max:null}
-};
-
-const HIJRI_LOCALE = 'ar-SA-u-ca-islamic-umalqura-nu-latn';
-function hijriShort(date){
-  try{ return new Intl.DateTimeFormat(HIJRI_LOCALE, {day:'numeric', month:'short'}).format(date); }
-  catch(e){ return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-nu-latn', {day:'numeric', month:'short'}).format(date); }
-}
-function hijriFull(date){
-  try{ return new Intl.DateTimeFormat(HIJRI_LOCALE, {day:'numeric', month:'long', year:'numeric'}).format(date); }
-  catch(e){ return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-nu-latn', {day:'numeric', month:'long', year:'numeric'}).format(date); }
-}
-
-const HIJRI_MONTHS = ['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
-
-function hijriParts(date){
-  try{
-    var fmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {year:'numeric', month:'numeric', day:'numeric'});
-  }catch(e){
-    fmt = new Intl.DateTimeFormat('en-u-ca-islamic', {year:'numeric', month:'numeric', day:'numeric'});
-  }
-  const o = {};
-  fmt.formatToParts(date).forEach(p=>o[p.type]=p.value);
-  return {y:+o.year, m:+o.month, d:+o.day};
-}
-
-function jsDayToArabicCol(jsDay){ return jsDay; }
-
-function hijriMonthBounds(anchor){
-  let d = stripTime(anchor);
-  let p = hijriParts(d);
-  let guard = 0;
-  while(p.d !== 1 && guard < 40){ d = addDays(d, -1); p = hijriParts(d); guard++; }
-  const first = d, y = p.y, m = p.m;
-
-  let d2 = addDays(first, 1);
-  let p2 = hijriParts(d2);
-  guard = 0;
-  while(p2.y === y && p2.m === m && guard < 40){ d2 = addDays(d2, 1); p2 = hijriParts(d2); guard++; }
-  const last = addDays(d2, -1);
-  return {first, last};
-}
-
-function hijriMonthToAnchor(y, m){
-  const refH = hijriParts(EPOCH);
-  let guess = addDays(EPOCH, Math.round(((y - refH.y) * 12 + (m - refH.m)) * 29.5306));
-  let b = hijriMonthBounds(guess);
-  let bh = hijriParts(b.first);
-  let guard = 0;
-  while((bh.y !== y || bh.m !== m) && guard < 8){
-    guess = addDays(guess, ((y - bh.y) * 12 + (m - bh.m)) * 29.5306);
-    b = hijriMonthBounds(guess);
-    bh = hijriParts(b.first);
-    guard++;
-  }
-  return b.first;
-}
-
-const today = nowRiyadh();
-const todaySch = getDaySchedule(today);
-let selectedGroup = null;
-let selectedStart = null;
-
-function isFixedToday(g){ return !!todaySch[g].fixed; }
-
-let curEffMin = null, curEffMax = null;
-let calAnchor = null;
-
-function renderGroupGrid(){
-  const grid = document.getElementById('groupGrid');
-  grid.innerHTML = '';
-  ['أ','ب','ج','د'].forEach(g=>{
-    const card = document.createElement('div');
-    card.className = 'group-card' + (selectedGroup===g ? ' sel' : '');
-    card.innerHTML = `
-      <div class="letter">${g}</div>
-      <div class="tag">${isFixedToday(g) ? 'صباح ثابت' : ''}</div>
-    `;
-    card.addEventListener('click', ()=>{
-      selectedGroup = g;
-      selectedStart = null;
-      calAnchor = null;
-      renderGroupGrid();
-      renderPanel();
-    });
-    grid.appendChild(card);
-  });
-}
-
-function renderPanel(){
-  const panel = document.getElementById('panel');
-
-  if(selectedGroup === null){
-    panel.innerHTML = `<div class="soon"><div class="big">👆</div>اختر مناوبتك أولًا من الأعلى</div>`;
-    return;
-  }
-
-  const bounds = GROUP_BOUNDS[selectedGroup];
-  const minBound = bounds.min;
-  const maxBound = bounds.max;
-  const effMin = (minBound && minBound.getTime() > today.getTime()) ? minBound : today;
-  const effMax = maxBound;
-  const windowClosed = effMax && effMin.getTime() > effMax.getTime();
-  curEffMin = effMin;
-  curEffMax = effMax;
-
-  if(windowClosed){
-    panel.innerHTML = `<div class="soon"><div class="big">🚫</div>
-      لا تتوفر تواريخ إجازة متاحة لمناوبة ${selectedGroup} حاليًا<br>
-      <span style="font-size:11.5px;">توقفت دورة الظهر/الليل عند بدء الدوام الصباحي الثابت (${hijriFull(addDays(maxBound,1))})</span>
-    </div>`;
-    return;
-  }
-
-  let banner = '';
-  if(minBound && minBound.getTime() > today.getTime()){
-    banner = `<div class="soon" style="padding:16px 10px;"><div class="big">🚧</div>قريبًا</div>`;
-  }
-
-  const suggestions = findOhrStarts(selectedGroup, effMin, 2, effMax);
-  if(selectedStart === null) selectedStart = toKey(suggestions[0] || effMin);
-
-  let sugHtml = suggestions.length
-    ? suggestions.map(d=>{
-        const key = toKey(d);
-        return `<div class="sug-chip" data-key="${key}">
-          <b>${d.toLocaleDateString('ar-SA-u-nu-latn',{weekday:'short', day:'numeric', month:'long'})}</b>
-          <span>${hijriShort(d)} هـ</span>
-        </div>`;
-      }).join('')
-    : `<div class="result-hint">لا توجد تواريخ "أول ظهر" قريبة ضمن المدى المتاح</div>`;
-
-  panel.innerHTML = banner + `
-    <label>عدد أيام الإجازة</label>
-    <input type="number" id="daysInput" min="1" placeholder="مثال: 7">
-
-    <label style="margin-top:14px;">تاريخ بداية الإجازة (هجري)</label>
-    <button type="button" class="date-toggle" id="vacDateToggle">
-      <span id="vacDateToggleText"></span><span class="arrow">▾</span>
-    </button>
-    <div class="mini-cal-pop" id="miniCalPop" style="display:none;">
-      <div class="mini-jump" id="miniJumpBar"></div>
-      <div class="mini-cal" id="miniCal"></div>
-    </div>
-
-    <button class="search-btn" id="searchBtn">🔍 بحث</button>
-
-    <button type="button" class="sug-toggle" id="sugToggle">💡 عرض الاقتراحات</button>
-    <div class="sug-wrap" id="sugWrap" style="display:none;">
-      <span class="sug-label">أقرب ظهرين:</span>
-      <div class="sug-list">${sugHtml}</div>
-    </div>
-
-    <div class="result" id="resultBox"><div class="result-hint">اختر عدد الأيام وتاريخ البداية ثم اضغط بحث</div></div>
-  `;
-
-  updateDateToggleText();
-  renderMiniCal();
-
-  document.getElementById('vacDateToggle').addEventListener('click', ()=>{
-    const pop = document.getElementById('miniCalPop');
-    const btn = document.getElementById('vacDateToggle');
-    const open = pop.style.display !== 'none';
-    pop.style.display = open ? 'none' : 'block';
-    btn.classList.toggle('open', !open);
-  });
-  document.getElementById('sugToggle').addEventListener('click', ()=>{
-    const wrap = document.getElementById('sugWrap');
-    const open = wrap.style.display !== 'none';
-    wrap.style.display = open ? 'none' : 'block';
-    document.getElementById('sugToggle').textContent = open ? '💡 عرض الاقتراحات' : '💡 إخفاء الاقتراحات';
-  });
-  document.querySelectorAll('.sug-chip').forEach(el=>{
-    el.addEventListener('click', ()=>{
-      selectedStart = el.dataset.key;
-      calAnchor = fromKey(selectedStart);
-      updateDateToggleText();
-      renderMiniCal();
-    });
-  });
-  document.getElementById('searchBtn').addEventListener('click', renderResult);
-}
-
-function updateDateToggleText(){
-  const el = document.getElementById('vacDateToggleText');
-  if(el) el.textContent = '📅 ' + hijriFull(fromKey(selectedStart));
-}
-
-const MINI_WEEK = ['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
-
-function renderMiniCal(){
-  if(!calAnchor) calAnchor = fromKey(selectedStart);
-  const b = hijriMonthBounds(calAnchor);
-  const daysInMonth = Math.round((b.last - b.first) / 86400000) + 1;
-  const firstH = hijriParts(b.first);
-  const label = `${HIJRI_MONTHS[firstH.m - 1]} ${firstH.y}`;
-  const startCol = jsDayToArabicCol(b.first.getDay());
-  const todayKey = toKey(today);
-
-  let cells = '';
-  for(let i=0;i<startCol;i++) cells += `<div class="mini-day empty"></div>`;
-  for(let i=0;i<daysInMonth;i++){
-    const date = addDays(b.first, i);
-    const key = toKey(date);
-    const disabled = date.getTime() < curEffMin.getTime() || (curEffMax && date.getTime() > curEffMax.getTime());
-    let cls = 'mini-day';
-    if(disabled) cls += ' disabled';
-    if(key === todayKey) cls += ' today';
-    if(key === selectedStart) cls += ' selected';
-    cells += `<div class="${cls}" data-key="${key}">${i+1}</div>`;
-  }
-
-  let monthOpts = '';
-  HIJRI_MONTHS.forEach((name,i)=>{
-    monthOpts += `<option value="${i+1}"${(i+1)===firstH.m?' selected':''}>${name}</option>`;
-  });
-
-  document.getElementById('miniJumpBar').innerHTML = `
-    <select id="miniJumpMonth">${monthOpts}</select>
-    <input type="number" id="miniJumpYear" min="1400" max="1500" value="${firstH.y}">
-    <button type="button" id="miniJumpBtn">🔍</button>
-  `;
-
-  const cal = document.getElementById('miniCal');
-  cal.innerHTML = `
-    <div class="mini-cal-nav">
-      <button type="button" id="miniPrev">‹</button>
-      <span class="label">${label}</span>
-      <button type="button" id="miniNext">›</button>
-    </div>
-    <div class="mini-week-row">${MINI_WEEK.map(x=>`<div>${x}</div>`).join('')}</div>
-    <div class="mini-days-grid">${cells}</div>
-    <div class="mini-cal-actions">
-      <button type="button" class="cancel" id="miniCancel">إلغاء</button>
-      <button type="button" class="today-btn" id="miniToday">اليوم</button>
-    </div>
-  `;
-
-  document.getElementById('miniJumpBtn').addEventListener('click', ()=>{
-    const jm = parseInt(document.getElementById('miniJumpMonth').value, 10);
-    const jy = parseInt(document.getElementById('miniJumpYear').value, 10);
-    if(!jm || !jy) return;
-    calAnchor = hijriMonthToAnchor(jy, jm);
-    renderMiniCal();
-  });
-  document.getElementById('miniCancel').addEventListener('click', ()=>{
-    const pop = document.getElementById('miniCalPop');
-    const btn = document.getElementById('vacDateToggle');
-    pop.style.display = 'none';
-    btn.classList.remove('open');
-  });
-  document.getElementById('miniToday').addEventListener('click', ()=>{
-    const t = stripTime(today);
-    const disabled = t.getTime() < curEffMin.getTime() || (curEffMax && t.getTime() > curEffMax.getTime());
-    if(!disabled){
-      selectedStart = toKey(t);
-      updateDateToggleText();
-    }
-    calAnchor = t;
-    renderMiniCal();
-  });
-  document.getElementById('miniPrev').addEventListener('click', ()=>{
-    calAnchor = addDays(b.first, -1);
-    renderMiniCal();
-  });
-  document.getElementById('miniNext').addEventListener('click', ()=>{
-    calAnchor = addDays(b.last, 1);
-    renderMiniCal();
-  });
-  cal.querySelectorAll('.mini-day:not(.empty):not(.disabled)').forEach(el=>{
-    el.addEventListener('click', ()=>{
-      selectedStart = el.dataset.key;
-      calAnchor = fromKey(selectedStart);
-      updateDateToggleText();
-      renderMiniCal();
-      const pop = document.getElementById('miniCalPop');
-      const btn = document.getElementById('vacDateToggle');
-      if(pop){ pop.style.display = 'none'; btn.classList.remove('open'); }
-    });
-  });
-}
-
-function toKey(d){ return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; }
-function fromKey(k){ const [y,m,d]=k.split('-').map(Number); return new Date(y,m,d); }
-
-const ORDINAL = {1:'الأول', 2:'الثاني', 3:'الثالث'};
-
-function renderResult(){
-  const rawDays = document.getElementById('daysInput').value;
-  const box = document.getElementById('resultBox');
-  if(!rawDays || parseInt(rawDays,10) < 1){
-    box.innerHTML = `<div class="result-hint">⚠️ أدخل عدد أيام الإجازة أولًا</div>`;
-    return;
-  }
-  const days = parseInt(rawDays, 10);
-  const start = fromKey(selectedStart);
-
-  if(start.getTime() < curEffMin.getTime() || (curEffMax && start.getTime() > curEffMax.getTime())){
-    box.innerHTML = `<div class="result-hint">⚠️ هذا التاريخ خارج المدى المتاح لمناوبة ${selectedGroup}</div>`;
-    return;
-  }
-
-  const end = addDays(start, days - 1);
-
-  function phaseTag(date){
-    const info = getDaySchedule(date)[selectedGroup];
-    return info.fixed ? 'صباح ثابت' : `${info.phase} — اليوم ${ORDINAL[info.day]}`;
-  }
-  const startColors = PHASE_COLOR[getDaySchedule(start)[selectedGroup].fixed ? 'صباح' : getDaySchedule(start)[selectedGroup].phase];
-  const endColors = PHASE_COLOR[getDaySchedule(end)[selectedGroup].fixed ? 'صباح' : getDaySchedule(end)[selectedGroup].phase];
-
-  box.innerHTML = `
-    <div class="row">
-      <div>
-        <span class="k">تاريخ البداية</span>
-        <span class="tagpill" style="background:${startColors.bg};color:${startColors.c}">${phaseTag(start)}</span>
-      </div>
-      <span class="v">${start.toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})}<small>${hijriShort(start)} هـ</small></span>
-    </div>
-    <div class="row">
-      <div>
-        <span class="k">تاريخ النهاية</span>
-        <span class="tagpill" style="background:${endColors.bg};color:${endColors.c}">${phaseTag(end)}</span>
-      </div>
-      <span class="v">${end.toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})}<small>${hijriShort(end)} هـ · ${days} ${days===1?'يوم':'أيام'} إجازة</small></span>
-    </div>
-  `;
-}
-
-renderGroupGrid();
-renderPanel();
+setInterval(renderClock, 1000);
 })();
 </script>
 
