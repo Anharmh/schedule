@@ -587,7 +587,8 @@ function renderCalendar(){
 
 function updateDateToggleText(date){
   const el = document.getElementById('dateToggleText');
-  if(el) el.textContent = '📅 ' + date.toLocaleDateString('ar-SA-u-nu-latn', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  const locale = calMode === 'hijri' ? HIJRI_LOCALE : 'ar-SA-u-nu-latn';
+  if(el) el.textContent = '📅 ' + date.toLocaleDateString(locale, {weekday:'long', day:'numeric', month:'long', year:'numeric'});
 }
 
 function closeCalPop(){
