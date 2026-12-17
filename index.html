@@ -295,9 +295,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
 
   <div class="duty-grid sec-gap" id="dutyGrid"></div>
 
-  <div class="sec-title"><span>مجموعات المناوبات</span><span class="line"></span></div>
+  <div class="sec-title"><span>المناوبات</span><span class="line"></span></div>
+  <p class="cal-caption">اختر المناوبة لتلوين أيام دوامها بالتقويم (اختياري) — أو اضغط أي يوم مباشرة لمعرفة المناوبة المداومة في ذلك اليوم.</p>
   <div class="team-select" id="teamSelect"></div>
-  <p class="cal-caption">اختر مناوبة لتلوين أيام دوامها بالتقويم — أو اضغط أي يوم مباشرة لمعرفة المناوبة المداومة في ذلك اليوم.</p>
 
   <button type="button" class="date-toggle" id="dateToggle">
     <span id="dateToggleText"></span><span class="arrow">▾</span>
@@ -479,7 +479,7 @@ function renderTimeline(){
 let pickedDateStr = null;
 let hijriAnchor = null;
 let calMode = 'hijri';
-let selectedTeam = 'أ';
+let selectedTeam = null;
 
 function hijriParts(date){
   try{
@@ -565,8 +565,10 @@ function renderCalendar(){
     const dateStr = toDateStr(date);
     const cell = document.createElement('div');
     cell.className = 'day-cell';
-    const isOn = onDutyTeam(date) === selectedTeam;
-    cell.style.background = isOn ? PHASE_COLOR['صباح'].bg : 'var(--c-off-bg)';
+    if(selectedTeam){
+      const isOn = onDutyTeam(date) === selectedTeam;
+      cell.style.background = isOn ? PHASE_COLOR['صباح'].bg : 'var(--c-off-bg)';
+    }
     if(stripTime(date).getTime() === today.getTime()) cell.classList.add('today');
     if(pickedDateStr === dateStr) cell.classList.add('picked');
     cell.textContent = i + 1;
@@ -624,7 +626,7 @@ function renderTeamSelect(){
     btn.className = 'team-btn' + (g===selectedTeam ? ' active' : '');
     btn.innerHTML = `<b>مناوبة ${g}</b>`;
     btn.addEventListener('click', ()=>{
-      selectedTeam = g;
+      selectedTeam = (selectedTeam === g) ? null : g;
       renderTeamSelect();
       renderCalendar();
     });
