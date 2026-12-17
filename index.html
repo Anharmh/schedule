@@ -149,6 +149,24 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
 
 #view-shifts .sec-gap{margin-top:30px;}
 
+#view-shifts .roster-banner{
+  max-width:900px;margin-inline:auto;text-align:center;
+  background:var(--gold-soft);border:1px solid var(--gold-soft);color:var(--gold);
+  font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;
+}
+
+#view-shifts .team-select{
+  max-width:420px;margin:0 auto 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+}
+#view-shifts .team-btn{
+  background:var(--panel);border:1px solid var(--panel-brd);border-radius:14px;
+  padding:12px 8px;text-align:center;cursor:pointer;transition:.2s;color:var(--text);
+}
+#view-shifts .team-btn:hover{border-color:var(--gold-soft);}
+#view-shifts .team-btn.active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold-soft);}
+#view-shifts .team-btn b{display:block;font-size:15px;font-weight:800;}
+
+
 #view-shifts .timeline-card{
   background:var(--panel);border:1px solid var(--panel-brd);
   border-radius:18px;padding:18px 20px 16px;backdrop-filter:blur(16px);
@@ -213,18 +231,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
   padding:2px 9px;border-radius:999px;white-space:nowrap;
 }
 
-#view-shifts .cal-type-switch{
-  max-width:420px;margin:0 auto 10px;
-  display:flex;gap:6px;background:#0d152850;border:1px solid var(--panel-brd);
-  border-radius:999px;padding:4px;
-}
-#view-shifts .cal-type-switch .type-opt{
-  flex:1;background:transparent;border:none;color:var(--muted);
-  font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;
-  padding:9px 8px;border-radius:999px;cursor:pointer;transition:.2s;
-}
-#view-shifts .cal-type-switch .type-opt.active{background:var(--gold);color:#20160a;}
-
 #view-shifts .cal-caption{
   max-width:420px;margin:0 auto 14px;
   font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6;
@@ -271,8 +277,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
 }
 #view-shifts .day-cell.empty{background:transparent;border:none;cursor:default;}
 #view-shifts .day-cell:not(.empty):hover{background:#ffffff12;}
-#view-shifts .day-cell.today{border-color:var(--gold);color:var(--gold);font-weight:800;}
-#view-shifts .day-cell.picked{background:var(--gold);color:#20160a;border-color:var(--gold);font-weight:800;}
+#view-shifts .day-cell.today{border-color:var(--gold) !important;color:var(--gold);font-weight:800;}
+#view-shifts .day-cell.picked{background:var(--gold) !important;color:#20160a !important;border-color:var(--gold) !important;font-weight:800;}
 
 #view-shifts .cal-actions{display:flex;gap:8px;margin-top:14px;}
 #view-shifts .cal-actions button{
@@ -454,7 +460,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
     <a class="box" href="#shifts">
       <div class="icon">📅</div>
       <h2>جدول المناوبات</h2>
-      <p>أ · ب · ج · د — الوقت الحالي والتقويم</p>
+      <p>أ · ب · ج — الوقت الحالي والتقويم</p>
     </a>
     <a class="box" href="#vacations">
       <div class="icon alt">🏖️</div>
@@ -480,8 +486,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
     <div class="thin-track" id="thinTrack">
       <div class="line"></div>
       <div class="tick" style="left:0%"><span>6 صباح</span></div>
-      <div class="tick" style="left:33.33%"><span>2 ظهر</span></div>
-      <div class="tick" style="left:66.66%"><span>10 الليل</span></div>
+      <div class="tick" style="left:33.33%"><span>2 مسائي</span></div>
+      <div class="tick" style="left:66.66%"><span>10 ليلي</span></div>
       <div class="now-mark" id="nowMark"></div>
     </div>
     <div class="now-next" id="nowNext"></div>
@@ -489,12 +495,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
 
   <div class="duty-grid sec-gap" id="dutyGrid"></div>
 
-  <div class="sec-title"><span>التقويم</span><span class="line"></span></div>
-  <div class="cal-type-switch">
-    <button type="button" class="type-opt active" id="typeGroups">تقويم المجموعات</button>
-    <button type="button" class="type-opt" id="typeMorning">تقويم مناوبة الصباح</button>
-  </div>
-  <p class="cal-caption" id="calCaption"></p>
+  <div class="sec-title"><span>مجموعات المناوبات</span><span class="line"></span></div>
+  <div class="team-select" id="teamSelect"></div>
+  <p class="cal-caption">اختر مناوبة لتلوين أيام دوامها بالتقويم — أو اضغط أي يوم مباشرة لمعرفة المناوبة المداومة في ذلك اليوم.</p>
+
   <button type="button" class="date-toggle" id="dateToggle">
     <span id="dateToggleText"></span><span class="arrow">▾</span>
   </button>
@@ -523,6 +527,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
   </div>
 
   <div class="day-details" id="dayDetails"></div>
+
+  <div class="roster-banner sec-gap">📋 التقويم ساري حتى 30 شعبان 1448هـ</div>
 
   <footer>© 2026 جميع الحقوق محفوظة- تصميم وتطوير : أنهار الحمداني</footer>
 </div>
@@ -569,17 +575,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
 <script>
 /* ===================== جدول المناوبات (منطق خاص) ===================== */
 (function(){
-const EPOCH  = new Date(2026, 9, 6);
-const SWITCH = new Date(2026, 9, 12);
+// نظام ثابت: 3 مناوبات (أ/ب/ج) كل وحدة لها وقت ثابت، ومقسمة لـ 3 مجموعات تتناوب يوم دوام ويومين أوف
+const EPOCH    = new Date(2026, 11, 17); // 8 رجب 1448هـ — بداية التشكيل
+const END_DATE = new Date(2027, 1, 7);   // 30 شعبان 1448هـ — نهاية التشكيل
 
-// مجموعات الدوام الصباحي الداخلية (3 مجموعات، 4 أيام دوام / يومين أوف)
-// تبدأ من 1 جمادى الأولى 1448هـ، وفي كل مرة مجموعة وحدة فقط أوف يومين والباقي دوام
-const MORNING_EPOCH = SWITCH;
-function morningOffGroup(date){
-  const dd = Math.round((stripTime(date) - MORNING_EPOCH) / 86400000);
-  const pos = ((dd % 6) + 6) % 6;
-  return Math.floor(pos / 2) + 1; // 1, 2 أو 3
-}
+const TEAM_ORDER = ['أ','ب','ج'];
+const PHASE_ORDER = ['صباح','ظهر','ليل'];
+const HOUR_START  = [6,14,22];
 
 function nowRiyadh(){
   const fmt = new Intl.DateTimeFormat('en-US', {
@@ -592,53 +594,31 @@ function nowRiyadh(){
 }
 
 const PHASE_COLOR = {
+  'صباح': {c:'var(--c-morn)',  bg:'var(--c-morn-bg)'},
   'ظهر':  {c:'var(--c-day)',   bg:'var(--c-day-bg)'},
   'ليل':  {c:'var(--c-night)', bg:'var(--c-night-bg)'},
-  'أوف':  {c:'var(--c-off)',   bg:'var(--c-off-bg)'},
-  'صباح': {c:'var(--c-morn)',  bg:'var(--c-morn-bg)'}
+  'أوف':  {c:'var(--c-off)',   bg:'var(--c-off-bg)'}
 };
-const ORDINAL = {1:'الأول', 2:'الثاني', 3:'الثالث'};
 
 function stripTime(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
-function diffDays(d){ return Math.round((stripTime(d) - EPOCH) / 86400000); }
-function mod9(n){ return ((n % 9) + 9) % 9; }
+function addDays(date, n){ const d=stripTime(date); return new Date(d.getFullYear(), d.getMonth(), d.getDate()+n); }
 
-function phaseFromPos(p){
-  if(p < 3) return {phase:'ظهر', day:p+1};
-  if(p < 6) return {phase:'ليل', day:p-3+1};
-  return {phase:'أوف', day:p-6+1};
+// مناوبة واحدة فقط تداوم 24 ساعة كاملة كل يوم، والمناوبتان الأخريان أوف تمامًا، بالتناوب كل 3 أيام
+// بتاريخ 8 رجب 1448هـ (EPOCH) مناوبة ج هي المداومة
+function onDutyTeam(date){
+  const dd = Math.round((stripTime(date) - EPOCH) / 86400000);
+  const pos = (((dd % 3) + 3) % 3 + 2) % 3;
+  return TEAM_ORDER[pos];
 }
 
-function getDaySchedule(date){
-  const d = stripTime(date);
-  const dd = diffDays(d);
-  const afterSwitch = d.getTime() >= SWITCH.getTime();
-  const slot2Group = afterSwitch ? 'ج' : 'ب';
-  const fixedGroup = afterSwitch ? 'ب' : 'ج';
+const GROUP_ORDINAL = {0:'الأولى', 1:'الثانية', 2:'الثالثة'};
+const PHASE_FEM = {'صباح':'صباحية', 'ظهر':'مسائية', 'ليل':'ليلية'};
 
-  const a    = phaseFromPos(mod9(dd + 0));
-  const s2   = phaseFromPos(mod9(dd + 3));
-  const offd = phaseFromPos(mod9(dd + 6));
-
-  const result = {};
-  result['أ'] = a;
-  result[slot2Group] = s2;
-  result[fixedGroup] = {phase:'صباح', day:null, fixed:true};
-  result['د'] = offd;
-  return result;
-}
-
-function groupForPhase(date, phaseName){
-  const sch = getDaySchedule(date);
-  for(const g of ['أ','ب','ج','د']){
-    if(phaseName === 'صباح'){ if(sch[g].fixed) return g; }
-    else if(sch[g].phase === phaseName) return g;
-  }
-  return null;
-}
-
-function dayWord(info){
-  return info.fixed ? 'دوام ثابت' : `اليوم ${ORDINAL[info.day]}`;
+function currentPhaseIdx(date){
+  const h = date.getHours();
+  if(h>=6 && h<14) return 0;
+  if(h>=14 && h<22) return 1;
+  return 2;
 }
 
 const HIJRI_LOCALE = 'ar-SA-u-ca-islamic-umalqura-nu-latn';
@@ -649,19 +629,19 @@ function hijriFull(date){
 
 function renderDutyCards(){
   const today = nowRiyadh();
-  const sch = getDaySchedule(today);
-  const activeGroup = currentActiveGroup();
+  const activeTeam = onDutyTeam(today);
+  const phaseIdx = currentPhaseIdx(today);
   const grid = document.getElementById('dutyGrid');
   grid.innerHTML = '';
-  ['أ','ب','ج','د'].forEach(g=>{
-    const info = sch[g];
-    const colors = PHASE_COLOR[info.phase];
+  TEAM_ORDER.forEach(g=>{
+    const isOn = g === activeTeam;
+    const colors = isOn ? PHASE_COLOR['صباح'] : PHASE_COLOR['أوف'];
     const card = document.createElement('div');
-    card.className = 'duty-card' + (g===activeGroup ? ' active' : '');
+    card.className = 'duty-card' + (isOn ? ' active' : '');
     card.innerHTML = `
       <div class="letter" style="background:${colors.c}">${g}</div>
-      <div class="phase" style="color:${colors.c}">${info.phase}</div>
-      <div class="day-n">${dayWord(info)}</div>
+      <div class="phase" style="color:${colors.c}">${isOn ? 'مداوم اليوم' : 'أوف'}</div>
+      <div class="day-n">${isOn ? 'المجموعة ' + GROUP_ORDINAL[phaseIdx] : '&nbsp;'}</div>
     `;
     grid.appendChild(card);
   });
@@ -670,15 +650,12 @@ function renderDutyCards(){
     today.toLocaleDateString(HIJRI_LOCALE, {weekday:'long', day:'numeric', month:'long', year:'numeric'});
 }
 
-const PHASE_ORDER = ['صباح','ظهر','ليل'];
-const HOUR_START  = [6,14,22];
-
 function segmentAt(index){
   const dateOffset = Math.floor(index/3);
   const phaseIdx = ((index%3)+3)%3;
   const base = stripTime(nowRiyadh());
   const date = new Date(base.getFullYear(), base.getMonth(), base.getDate()+dateOffset);
-  return {date, phase:PHASE_ORDER[phaseIdx], hour:HOUR_START[phaseIdx]};
+  return {date, team:onDutyTeam(date), phase:PHASE_ORDER[phaseIdx], phaseIdx, hour:HOUR_START[phaseIdx]};
 }
 
 function relDayLabel(date){
@@ -703,11 +680,6 @@ function currentSegmentIndex(){
   return Math.floor(diffMin / 480);
 }
 
-function currentActiveGroup(){
-  const seg = segmentAt(currentSegmentIndex());
-  return groupForPhase(seg.date, seg.phase);
-}
-
 function renderTimeline(){
   const now = nowRiyadh();
   const currentIndex = currentSegmentIndex();
@@ -720,15 +692,13 @@ function renderTimeline(){
   const tags = ['المناوبة الحالية الآن','المناوبة التالية'];
   [currentIndex, currentIndex+1].forEach((idx,i)=>{
     const seg = segmentAt(idx);
-    const g = groupForPhase(seg.date, seg.phase);
-    const info = getDaySchedule(seg.date)[g];
     const colors = PHASE_COLOR[seg.phase];
     const chip = document.createElement('div');
     chip.className = 'status-chip' + (i===0 ? ' now' : '');
     chip.innerHTML = `
       <div class="tag">${tags[i]}</div>
-      <div class="main" style="color:${colors.c}">مناوبة ${g} — ${seg.phase}</div>
-      <div class="sub">${dayWord(info)} · ${relDayLabel(seg.date)} ${timeRangeOf(seg)}</div>
+      <div class="main" style="color:${colors.c}">مناوبة ${seg.team} — المجموعة ${GROUP_ORDINAL[seg.phaseIdx]} (${PHASE_FEM[seg.phase]})</div>
+      <div class="sub">${relDayLabel(seg.date)} ${timeRangeOf(seg)}</div>
     `;
     row.appendChild(chip);
   });
@@ -737,8 +707,7 @@ function renderTimeline(){
 let pickedDateStr = null;
 let hijriAnchor = null;
 let calMode = 'hijri';
-
-function addDays(date, n){ const d=stripTime(date); return new Date(d.getFullYear(), d.getMonth(), d.getDate()+n); }
+let selectedTeam = 'أ';
 
 function hijriParts(date){
   try{
@@ -824,6 +793,8 @@ function renderCalendar(){
     const dateStr = toDateStr(date);
     const cell = document.createElement('div');
     cell.className = 'day-cell';
+    const isOn = onDutyTeam(date) === selectedTeam;
+    cell.style.background = isOn ? PHASE_COLOR['صباح'].bg : 'var(--c-off-bg)';
     if(stripTime(date).getTime() === today.getTime()) cell.classList.add('today');
     if(pickedDateStr === dateStr) cell.classList.add('picked');
     cell.textContent = i + 1;
@@ -852,68 +823,41 @@ function closeCalPop(){
   document.getElementById('dateToggle').classList.remove('open');
 }
 
-let calType = 'groups';
-
-function updateCalCaption(){
-  const el = document.getElementById('calCaption');
-  el.textContent = calType === 'groups'
-    ? 'اضغط أي يوم بالتقويم لمعرفة المناوبة المستلمة في ذلك اليوم'
-    : 'اضغط أي يوم بالتقويم لمعرفة المجموعة المستلمة في ذلك اليوم';
-}
-
 function showDayDetails(date){
   updateDateToggleText(date);
   const box = document.getElementById('dayDetails');
   const niceDate = date.toLocaleDateString('ar-SA-u-nu-latn', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  const activeTeam = onDutyTeam(date);
 
   let rows = '';
-  if(calType === 'groups'){
-    const sch = getDaySchedule(date);
-    ['أ','ب','ج','د'].forEach(g=>{
-      const info = sch[g];
-      const colors = PHASE_COLOR[info.phase];
-      rows += `
-        <div class="drow hl" style="color:${colors.c}">
-          <b style="color:${colors.c}">مناوبة ${g} — ${info.phase}</b>
-          <span>${dayWord(info)}</span>
-        </div>`;
-    });
-  }else{
-    const offGroup = morningOffGroup(date);
-    [1,2,3].forEach(n=>{
-      const isOff = n === offGroup;
-      const color = isOff ? 'var(--c-off)' : 'var(--c-morn)';
-      rows += `
-        <div class="drow hl" style="color:${color}">
-          <b style="color:${color}">مجموعة الصباح ${n}</b>
-          <span>${isOff ? 'أوف' : 'دوام'}</span>
-        </div>`;
-    });
-  }
+  TEAM_ORDER.forEach(g=>{
+    const isOn = g === activeTeam;
+    const colors = isOn ? PHASE_COLOR['صباح'] : PHASE_COLOR['أوف'];
+    rows += `
+      <div class="drow hl" style="color:${colors.c}">
+        <b style="color:${colors.c}">مناوبة ${g}</b>
+        <span>${isOn ? 'مداوم (24 ساعة)' : 'أوف'}</span>
+      </div>`;
+  });
 
   box.innerHTML = `<div class="ddate">${niceDate} · ${hijriFull(date)}</div>${rows}`;
 }
 
-document.getElementById('typeGroups').addEventListener('click', ()=>{
-  calType = 'groups';
-  document.getElementById('typeGroups').classList.add('active');
-  document.getElementById('typeMorning').classList.remove('active');
-  updateCalCaption();
-  if(pickedDateStr){
-    const [y,m,d] = pickedDateStr.split('-').map(Number);
-    showDayDetails(new Date(y, m-1, d));
-  }
-});
-document.getElementById('typeMorning').addEventListener('click', ()=>{
-  calType = 'morning';
-  document.getElementById('typeMorning').classList.add('active');
-  document.getElementById('typeGroups').classList.remove('active');
-  updateCalCaption();
-  if(pickedDateStr){
-    const [y,m,d] = pickedDateStr.split('-').map(Number);
-    showDayDetails(new Date(y, m-1, d));
-  }
-});
+function renderTeamSelect(){
+  const wrap = document.getElementById('teamSelect');
+  wrap.innerHTML = '';
+  TEAM_ORDER.forEach(g=>{
+    const btn = document.createElement('div');
+    btn.className = 'team-btn' + (g===selectedTeam ? ' active' : '');
+    btn.innerHTML = `<b>مناوبة ${g}</b>`;
+    btn.addEventListener('click', ()=>{
+      selectedTeam = g;
+      renderTeamSelect();
+      renderCalendar();
+    });
+    wrap.appendChild(btn);
+  });
+}
 
 document.getElementById('dateToggle').addEventListener('click', ()=>{
   const pop = document.getElementById('calPop');
@@ -954,7 +898,7 @@ document.getElementById('todayBtn').addEventListener('click', ()=>{
 
 renderDutyCards();
 renderTimeline();
-updateCalCaption();
+renderTeamSelect();
 initCalendarToToday();
 renderCalendar();
 setInterval(()=>{ renderTimeline(); renderDutyCards(); }, 60000);
