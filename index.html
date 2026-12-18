@@ -311,8 +311,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
   <div class="cal-pop" id="calPop">
     <div class="cal-card">
       <div class="cal-mode-switch">
-        <button type="button" class="mode-opt" id="modeHijri">هجري</button>
-        <button type="button" class="mode-opt active" id="modeGreg">ميلادي</button>
+        <button type="button" class="mode-opt active" id="modeHijri">هجري</button>
+        <button type="button" class="mode-opt" id="modeGreg">ميلادي</button>
       </div>
       <div class="cal-nav">
         <button id="prevBtn">‹</button>
@@ -491,7 +491,7 @@ function renderTimeline(){
 
 let pickedDateStr = null;
 let hijriAnchor = null;
-let calMode = 'gregorian';
+let calMode = 'hijri';
 let selectedTeam = null;
 
 function hijriParts(date){
