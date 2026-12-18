@@ -531,7 +531,7 @@ function monthBounds(anchor){
 }
 
 function initCalendarToToday(){
-  const d = shiftDutyDate(nowRiyadh());
+  const d = stripTime(nowRiyadh());
   hijriAnchor = d;
   pickedDateStr = toDateStr(d);
 }
@@ -566,7 +566,7 @@ function renderCalendar(){
   grid.innerHTML = '';
 
   const startCol = jsDayToArabicCol(first.getDay());
-  const today = shiftDutyDate(nowRiyadh());
+  const today = stripTime(nowRiyadh());
 
   for(let i=0;i<startCol;i++){
     const empty = document.createElement('div');
@@ -678,7 +678,7 @@ document.getElementById('nextBtn').addEventListener('click', ()=>{
   renderCalendar();
 });
 document.getElementById('todayBtn').addEventListener('click', ()=>{
-  const t = shiftDutyDate(nowRiyadh());
+  const t = stripTime(nowRiyadh());
   hijriAnchor = t;
   pickedDateStr = toDateStr(t);
   renderCalendar();
