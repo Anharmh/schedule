@@ -113,12 +113,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
   max-width:420px;margin:0 auto 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
 }
 #view-shifts .team-btn{
-  background:var(--panel);border:1px solid var(--panel-brd);border-radius:14px;
-  padding:12px 8px;text-align:center;cursor:pointer;transition:.2s;color:var(--text);
+  background:var(--cal-bg);border:1.5px solid var(--panel-brd);border-radius:14px;
+  padding:14px 8px;text-align:center;cursor:pointer;transition:.2s;color:var(--text);
+  box-shadow:0 6px 16px #00000030;
 }
-#view-shifts .team-btn:hover{border-color:var(--gold-soft);}
-#view-shifts .team-btn.active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold-soft);}
-#view-shifts .team-btn b{display:block;font-size:15px;font-weight:800;}
+#view-shifts .team-btn:hover{border-color:var(--gold-soft);transform:translateY(-2px);}
+#view-shifts .team-btn.active{
+  border-color:var(--c-morn);box-shadow:0 0 0 1px var(--c-morn);
+  background:var(--cal-bg);
+}
+#view-shifts .team-btn.active b{color:var(--c-morn);}
+#view-shifts .team-btn b{display:block;font-size:16px;font-weight:800;}
 
 
 #view-shifts .timeline-card{
@@ -164,70 +169,72 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
   border-color:var(--gold);box-shadow:0 0 0 1px var(--gold-soft),0 10px 22px #f2c14e30;
 }
 
-#view-shifts .duty-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
-@media(max-width:720px){#view-shifts .duty-grid{grid-template-columns:repeat(2,1fr);}}
+#view-shifts .duty-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  max-width:420px;margin-inline:auto;
+}
 #view-shifts .duty-card{
-  position:relative;background:var(--panel);border:1px solid var(--panel-brd);
-  border-radius:16px;padding:16px 12px;text-align:center;backdrop-filter:blur(14px);
+  position:relative;background:var(--cal-bg);border:1px solid var(--panel-brd);
+  border-radius:13px;padding:10px 6px;text-align:center;
 }
 #view-shifts .duty-card .letter{
-  width:42px;height:42px;border-radius:13px;margin:0 auto 9px;
+  width:30px;height:30px;border-radius:9px;margin:0 auto 6px;
   display:flex;align-items:center;justify-content:center;
-  font-size:18px;font-weight:800;color:#fff;
+  font-size:13px;font-weight:800;color:#fff;
 }
-#view-shifts .duty-card .phase{font-size:14px;font-weight:700;margin-bottom:2px;}
-#view-shifts .duty-card .day-n{font-size:11.5px;color:var(--muted);}
+#view-shifts .duty-card .phase{font-size:11px;font-weight:700;margin-bottom:1px;}
+#view-shifts .duty-card .day-n{font-size:9.5px;color:var(--muted);}
 #view-shifts .duty-card.active{
-  border-color:var(--c-night);box-shadow:0 0 0 1px var(--c-night),0 10px 26px #6366f140;
+  border-color:var(--c-morn);box-shadow:0 0 0 1px var(--c-morn);
 }
 #view-shifts .duty-card.active::before{
   content:"الآن";position:absolute;top:-10px;left:50%;transform:translateX(-50%);
-  background:var(--c-night);color:#fff;font-size:10px;font-weight:700;
+  background:var(--c-morn);color:#fff;font-size:10px;font-weight:700;
   padding:2px 9px;border-radius:999px;white-space:nowrap;
 }
 
 #view-shifts .cal-caption{
   max-width:420px;margin:0 auto 14px;
-  font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6;
+  font-size:12px;font-weight:600;color:var(--text);text-align:center;line-height:1.6;
 }
 
-#view-shifts .date-toggle{max-width:420px;margin:0 auto;}
-#view-shifts .cal-pop{max-width:420px;margin:10px auto 0;}
+#view-shifts .date-toggle{max-width:380px;margin:0 auto;}
+#view-shifts .cal-pop{max-width:380px;margin:10px auto 0;}
 
 #view-shifts .cal-card{
   background:var(--cal-bg);border:1px solid var(--cal-brd);
-  border-radius:24px;padding:20px 18px;
+  border-radius:20px;padding:16px 14px;
   box-shadow:0 16px 38px #00000055;
 }
 #view-shifts .cal-mode-switch{
   display:flex;gap:4px;background:#ffffff0f;border:1px solid #ffffff1a;
-  border-radius:999px;padding:3px;margin-bottom:14px;
+  border-radius:999px;padding:3px;margin-bottom:12px;
 }
 #view-shifts .cal-mode-switch .mode-opt{
   flex:1;background:transparent;border:none;color:var(--cal-muted);
-  font-family:'Cairo',sans-serif;font-size:12.5px;font-weight:700;
-  padding:8px 10px;border-radius:999px;cursor:pointer;transition:.2s;
+  font-family:'Cairo',sans-serif;font-size:11.5px;font-weight:700;
+  padding:7px 9px;border-radius:999px;cursor:pointer;transition:.2s;
 }
 #view-shifts .cal-mode-switch .mode-opt.active{background:var(--gold);color:#20160a;}
 
-#view-shifts .cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+#view-shifts .cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;}
 #view-shifts .cal-nav button{
   background:#ffffff14;border:1px solid #ffffff22;color:#fff;
-  width:38px;height:38px;border-radius:12px;cursor:pointer;font-size:16px;transition:.2s;
+  width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:14px;transition:.2s;
 }
 #view-shifts .cal-nav button:hover{background:var(--gold-soft);color:var(--gold);border-color:var(--gold-soft);}
-#view-shifts .cal-nav h2{font-size:17px;font-weight:800;margin:0;color:#fff;}
-#view-shifts .cal-hijri-range{text-align:center;font-size:10.5px;color:var(--cal-muted);margin-bottom:16px;}
+#view-shifts .cal-nav h2{font-size:14.5px;font-weight:800;margin:0;color:#fff;}
+#view-shifts .cal-hijri-range{text-align:center;font-size:9.5px;color:var(--cal-muted);margin-bottom:12px;}
 
-#view-shifts .week-row{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px;}
-#view-shifts .week-row div{text-align:center;font-size:11px;color:var(--cal-muted);font-weight:600;padding:2px 0;}
+#view-shifts .week-row{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:5px;}
+#view-shifts .week-row div{text-align:center;font-size:10px;color:var(--cal-muted);font-weight:600;padding:2px 0;}
 
-#view-shifts .days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+#view-shifts .days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
 #view-shifts .day-cell{
-  aspect-ratio:1;border-radius:12px;
+  aspect-ratio:1;border-radius:9px;
   background:transparent;border:1px solid transparent;
   display:flex;align-items:center;justify-content:center;
-  font-size:16px;font-weight:600;color:var(--cal-text);
+  font-size:13px;font-weight:600;color:var(--cal-text);
   cursor:pointer;transition:.18s;
 }
 #view-shifts .day-cell.empty{background:transparent;border:none;cursor:default;}
@@ -235,9 +242,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
 #view-shifts .day-cell.today{border-color:var(--gold) !important;color:var(--gold);font-weight:800;}
 #view-shifts .day-cell.picked{background:var(--gold) !important;color:#20160a !important;border-color:var(--gold) !important;font-weight:800;}
 
-#view-shifts .cal-actions{display:flex;gap:8px;margin-top:14px;}
+#view-shifts .cal-actions{display:flex;gap:7px;margin-top:12px;}
 #view-shifts .cal-actions button{
-  flex:1;padding:12px;border-radius:14px;font-weight:800;font-size:14px;cursor:pointer;border:none;
+  flex:1;padding:10px;border-radius:12px;font-weight:800;font-size:12.5px;cursor:pointer;border:none;
   font-family:'Cairo',sans-serif;
 }
 #view-shifts .cal-actions .cancel{background:#ffffff14;color:#fff;}
@@ -246,7 +253,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
 #view-shifts .cal-actions .today-btn:hover{filter:brightness(1.06);}
 
 #view-shifts .day-details{
-  max-width:420px;margin:18px auto 0;
+  max-width:380px;margin:18px auto 0;
   padding-top:14px;border-top:1px dashed var(--panel-brd);
   font-size:13px;color:var(--muted);
 }
@@ -262,7 +269,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
 @media(max-width:480px){
   #view-shifts .hero{padding:14px 16px;gap:10px;}
   #view-shifts .timeline-card{padding:14px 12px 12px;}
-  #view-shifts .duty-card{padding:12px 8px;}
   #view-shifts .cal-card{padding:12px;}
 }
 
@@ -296,13 +302,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
   <div class="duty-grid sec-gap" id="dutyGrid"></div>
 
   <div class="sec-title"><span>المناوبات</span><span class="line"></span></div>
-  <p class="cal-caption">اختر المناوبة لتلوين أيام دوامها بالتقويم (اختياري) — أو اضغط أي يوم مباشرة لمعرفة المناوبة المداومة في ذلك اليوم.</p>
+  <p class="cal-caption">اختر المناوبة لتلوين أيام دوامها بالتقويم — أو اضغط أي يوم مباشرة لمعرفة المناوبة المداومة في ذلك اليوم.</p>
   <div class="team-select" id="teamSelect"></div>
 
-  <button type="button" class="date-toggle" id="dateToggle">
+  <button type="button" class="date-toggle open" id="dateToggle">
     <span id="dateToggleText"></span><span class="arrow">▾</span>
   </button>
-  <div class="cal-pop" id="calPop" style="display:none;">
+  <div class="cal-pop" id="calPop">
     <div class="cal-card">
       <div class="cal-mode-switch">
         <button type="button" class="mode-opt active" id="modeHijri">هجري</button>
@@ -365,6 +371,12 @@ const PHASE_COLOR = {
 function stripTime(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
 function addDays(date, n){ const d=stripTime(date); return new Date(d.getFullYear(), d.getMonth(), d.getDate()+n); }
 
+// يوم المناوبة يبدأ الساعة 6 الصباح، فالفترة من منتصف الليل حتى 6ص تتبع ليوم أمس
+function shiftDutyDate(date){
+  const d = stripTime(date);
+  return date.getHours() < 6 ? addDays(d, -1) : d;
+}
+
 // مناوبة واحدة فقط تداوم 24 ساعة كاملة كل يوم، والمناوبتان الأخريان أوف تمامًا، بالتناوب كل 3 أيام
 // بتاريخ 8 رجب 1448هـ (EPOCH) مناوبة ج هي المداومة
 function onDutyTeam(date){
@@ -391,7 +403,7 @@ function hijriFull(date){
 
 function renderDutyCards(){
   const today = nowRiyadh();
-  const activeTeam = onDutyTeam(today);
+  const activeTeam = onDutyTeam(shiftDutyDate(today));
   const phaseIdx = currentPhaseIdx(today);
   const grid = document.getElementById('dutyGrid');
   grid.innerHTML = '';
@@ -518,8 +530,9 @@ function monthBounds(anchor){
 }
 
 function initCalendarToToday(){
-  hijriAnchor = nowRiyadh();
-  pickedDateStr = toDateStr(nowRiyadh());
+  const d = shiftDutyDate(nowRiyadh());
+  hijriAnchor = d;
+  pickedDateStr = toDateStr(d);
 }
 
 function jsDayToArabicCol(jsDay){ return jsDay; }
@@ -552,7 +565,7 @@ function renderCalendar(){
   grid.innerHTML = '';
 
   const startCol = jsDayToArabicCol(first.getDay());
-  const today = stripTime(nowRiyadh());
+  const today = shiftDutyDate(nowRiyadh());
 
   for(let i=0;i<startCol;i++){
     const empty = document.createElement('div');
@@ -623,7 +636,8 @@ function renderTeamSelect(){
   wrap.innerHTML = '';
   TEAM_ORDER.forEach(g=>{
     const btn = document.createElement('div');
-    btn.className = 'team-btn' + (g===selectedTeam ? ' active' : '');
+    const isActive = g === selectedTeam;
+    btn.className = 'team-btn' + (isActive ? ' active' : '');
     btn.innerHTML = `<b>مناوبة ${g}</b>`;
     btn.addEventListener('click', ()=>{
       selectedTeam = (selectedTeam === g) ? null : g;
@@ -663,7 +677,7 @@ document.getElementById('nextBtn').addEventListener('click', ()=>{
   renderCalendar();
 });
 document.getElementById('todayBtn').addEventListener('click', ()=>{
-  const t = nowRiyadh();
+  const t = shiftDutyDate(nowRiyadh());
   hijriAnchor = t;
   pickedDateStr = toDateStr(t);
   renderCalendar();
