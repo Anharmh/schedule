@@ -301,7 +301,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
 
   <div class="duty-grid sec-gap" id="dutyGrid"></div>
 
-  <div class="sec-title"><span>المناوبات</span><span class="line"></span></div>
+  <div class="sec-title"><span>التقويم</span><span class="line"></span></div>
   <p class="cal-caption">اختر المناوبة لتلوين أيام دوامها بالتقويم — أو اضغط أي يوم مباشرة لمعرفة المناوبة المداومة في ذلك اليوم.</p>
   <div class="team-select" id="teamSelect"></div>
 
@@ -396,6 +396,7 @@ function currentPhaseIdx(date){
 }
 
 const HIJRI_LOCALE = 'ar-SA-u-ca-islamic-umalqura-nu-latn';
+const GREG_LOCALE = 'ar-SA-u-ca-gregory-nu-latn';
 function hijriFull(date){
   try{ return new Intl.DateTimeFormat(HIJRI_LOCALE, {day:'numeric', month:'long', year:'numeric'}).format(date); }
   catch(e){ return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-nu-latn', {day:'numeric', month:'long', year:'numeric'}).format(date); }
@@ -437,7 +438,7 @@ function relDayLabel(date){
   if(diff === 0) return 'اليوم';
   if(diff === 1) return 'غدًا';
   if(diff === -1) return 'أمس';
-  return date.toLocaleDateString('ar-SA-u-nu-latn', {day:'numeric', month:'short'});
+  return date.toLocaleDateString(GREG_LOCALE, {day:'numeric', month:'short'});
 }
 
 function timeRangeOf(seg){
@@ -553,10 +554,10 @@ function renderCalendar(){
     document.getElementById('monthLabel').textContent =
       new Intl.DateTimeFormat(HIJRI_LOCALE, {month:'long', year:'numeric'}).format(first);
     document.getElementById('hijriRange').textContent =
-      `${first.toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})} — ${last.toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})} م`;
+      `${first.toLocaleDateString(GREG_LOCALE,{day:'numeric',month:'long',year:'numeric'})} — ${last.toLocaleDateString(GREG_LOCALE,{day:'numeric',month:'long',year:'numeric'})} م`;
   }else{
     document.getElementById('monthLabel').textContent =
-      first.toLocaleDateString('ar-SA-u-nu-latn', {month:'long', year:'numeric'});
+      first.toLocaleDateString(GREG_LOCALE, {month:'long', year:'numeric'});
     document.getElementById('hijriRange').textContent =
       `${hijriFull(first)} — ${hijriFull(last)} هـ`;
   }
@@ -602,7 +603,7 @@ function renderCalendar(){
 
 function updateDateToggleText(date){
   const el = document.getElementById('dateToggleText');
-  const locale = calMode === 'hijri' ? HIJRI_LOCALE : 'ar-SA-u-nu-latn';
+  const locale = calMode === 'hijri' ? HIJRI_LOCALE : GREG_LOCALE;
   if(el) el.textContent = '📅 ' + date.toLocaleDateString(locale, {weekday:'long', day:'numeric', month:'long', year:'numeric'});
 }
 
@@ -614,7 +615,7 @@ function closeCalPop(){
 function showDayDetails(date){
   updateDateToggleText(date);
   const box = document.getElementById('dayDetails');
-  const niceDate = date.toLocaleDateString('ar-SA-u-nu-latn', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  const niceDate = date.toLocaleDateString(GREG_LOCALE, {weekday:'long', day:'numeric', month:'long', year:'numeric'});
   const activeTeam = onDutyTeam(date);
 
   let rows = '';
