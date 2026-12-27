@@ -347,7 +347,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
 
   <div class="duty-grid sec-gap" id="dutyGrid"></div>
 
-  <div class="sec-title">
+  <div class="sec-title" id="calSecTitle">
     <span>التقويم</span><span class="line"></span>
     <button type="button" class="vac-open-btn" id="vacToggleBtn">🏖️ احسب إجازتي</button>
   </div>
@@ -361,7 +361,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
       <input type="number" id="vacDays" min="1" placeholder="مثال: 7" disabled>
       <p class="vac-hint" id="vacHint">اختر المناوبة أولًا، ثم اضغط يوم بداية الإجازة بالتقويم أدناه</p>
     </div>
-    <div class="vac-result" id="vacResult" style="display:none;"></div>
   </div>
 
   <button type="button" class="date-toggle open" id="dateToggle">
@@ -391,6 +390,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
     </div>
   </div>
 
+  <div class="vac-result" id="vacResult" style="display:none;"></div>
   <button type="button" class="vac-reset-btn" id="vacResetBtn" style="display:none;">↩ رجوع لإعادة التقويم كالسابق</button>
 
   <div class="day-details" id="dayDetails"></div>
@@ -770,15 +770,30 @@ document.getElementById('vacDays').addEventListener('input', ()=>{
   renderCalendar();
 });
 
-document.getElementById('vacToggleBtn').addEventListener('click', ()=>{
-  const panel = document.getElementById('vacPanel');
+function openVacPanel(){
+  document.getElementById('vacPanel').style.display = 'block';
+  document.getElementById('vacResetBtn').style.display = 'block';
+  document.getElementById('dayDetails').style.display = 'none';
+  document.getElementById('calSecTitle').style.display = 'none';
   const btn = document.getElementById('vacToggleBtn');
-  const resetBtn = document.getElementById('vacResetBtn');
-  const open = panel.style.display !== 'none';
-  panel.style.display = open ? 'none' : 'block';
-  resetBtn.style.display = open ? 'none' : 'block';
-  btn.classList.toggle('open', !open);
-  btn.textContent = open ? '🏖️ احسب إجازتي' : '✕ إغلاق';
+  btn.classList.add('open');
+  btn.textContent = '✕ إغلاق';
+}
+
+function closeVacPanel(){
+  document.getElementById('vacPanel').style.display = 'none';
+  document.getElementById('vacResetBtn').style.display = 'none';
+  document.getElementById('vacResult').style.display = 'none';
+  document.getElementById('dayDetails').style.display = '';
+  document.getElementById('calSecTitle').style.display = '';
+  const btn = document.getElementById('vacToggleBtn');
+  btn.classList.remove('open');
+  btn.textContent = '🏖️ احسب إجازتي';
+}
+
+document.getElementById('vacToggleBtn').addEventListener('click', ()=>{
+  const open = document.getElementById('vacPanel').style.display !== 'none';
+  if(open) closeVacPanel(); else openVacPanel();
 });
 
 document.getElementById('vacResetBtn').addEventListener('click', ()=>{
@@ -791,6 +806,7 @@ document.getElementById('vacResetBtn').addEventListener('click', ()=>{
   updateVacBox();
   updateVacResult();
   renderCalendar();
+  closeVacPanel();
 });
 
 document.getElementById('dateToggle').addEventListener('click', ()=>{
