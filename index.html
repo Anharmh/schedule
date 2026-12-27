@@ -32,7 +32,7 @@
   --cal-muted:#aeb6cc;
 }
 *{box-sizing:border-box;}
-html,body{margin:0;padding:0;}
+html,body{margin:0;padding:0;background:#0a1326;}
 body{
   font-family:'Cairo',sans-serif;
   color:var(--text);
@@ -151,6 +151,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
   position:absolute;top:13px;left:50%;transform:translateX(-50%);
   font-size:11px;color:var(--muted);white-space:nowrap;font-weight:600;
 }
+#view-shifts .thin-track .tick-start span{left:0;transform:translateX(0);}
+#view-shifts .thin-track .tick-end span{left:auto;right:0;transform:translateX(0);}
 #view-shifts .now-mark{
   position:absolute;top:19px;width:13px;height:13px;border-radius:50%;background:#fff;
   box-shadow:0 0 10px #fff,0 0 18px var(--gold);transform:translate(-50%,-50%);
@@ -312,6 +314,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
   #view-shifts .hero{padding:14px 16px;gap:10px;}
   #view-shifts .timeline-card{padding:14px 12px 12px;}
   #view-shifts .cal-card{padding:12px;}
+  #view-shifts .thin-track .tick span{font-size:9.5px;}
 }
 
 </style>
@@ -331,9 +334,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
   <div class="timeline-card sec-gap">
     <div class="thin-track" id="thinTrack">
       <div class="line"></div>
-      <div class="tick" style="left:0%"><span>الشفت الصباحي</span></div>
-      <div class="tick" style="left:33.33%"><span>الشفت المسائي</span></div>
-      <div class="tick" style="left:66.66%"><span>الشفت الليلي</span></div>
+      <div class="tick tick-start" style="left:0%"><span>الشفت الصباحي</span></div>
+      <div class="tick tick-mid" style="left:33.33%"><span>الشفت المسائي</span></div>
+      <div class="tick tick-end" style="left:66.66%"><span>الشفت الليلي</span></div>
       <div class="now-mark" id="nowMark">
         <span class="now-tip"><b>الآن</b><span id="liveTime"></span><span id="liveAmPm"></span></span>
       </div>
