@@ -69,6 +69,13 @@ body::after{
   font-size:16px;font-weight:700;color:var(--gold);
 }
 .sec-title .line{flex:1;height:1px;background:linear-gradient(90deg,var(--panel-brd),transparent);}
+.vac-open-btn{
+  flex-shrink:0;background:var(--gold-soft);border:1px solid var(--gold);color:var(--gold);
+  font-family:'Cairo',sans-serif;font-size:11.5px;font-weight:700;
+  padding:7px 13px;border-radius:999px;cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.vac-open-btn:hover{background:var(--gold);color:#20160a;}
+.vac-open-btn.open{background:var(--gold);color:#20160a;}
 
 .date-toggle{
   width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -198,6 +205,35 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
   font-size:12px;font-weight:600;color:var(--text);text-align:center;line-height:1.6;
 }
 
+#view-shifts .vac-panel{margin-bottom:10px;}
+
+#view-shifts .vac-box{
+  max-width:380px;margin:0 auto 14px;
+  background:#0d152875;border:1px solid var(--panel-brd);
+  border-radius:14px;padding:12px 14px;
+}
+#view-shifts .vac-label{
+  display:block;font-size:11.5px;color:var(--muted);font-weight:700;
+  margin-bottom:7px;text-align:center;
+}
+#view-shifts #vacDays{
+  width:100%;background:#0d1528cc;border:1px solid var(--panel-brd);color:var(--text);
+  padding:9px 12px;border-radius:10px;font-family:'Cairo',sans-serif;font-size:14px;
+  text-align:center;color-scheme:dark;
+}
+#view-shifts #vacDays:disabled{opacity:.4;cursor:not-allowed;}
+#view-shifts .vac-hint{margin:9px 0 0;font-size:10.5px;color:var(--muted);text-align:center;line-height:1.5;}
+
+#view-shifts .vac-result{
+  max-width:380px;margin:0 auto 14px;
+  background:var(--c-morn-bg);border:1px solid var(--c-morn);
+  border-radius:14px;padding:12px 14px;font-size:12.5px;text-align:center;
+  color:var(--text);line-height:1.8;
+}
+#view-shifts .vac-result b{color:var(--c-morn);}
+
+#view-shifts .day-cell.in-vacation{box-shadow:inset 0 0 0 2px #ef4444 !important;}
+
 #view-shifts .date-toggle{max-width:380px;margin:0 auto;}
 #view-shifts .cal-pop{max-width:380px;margin:10px auto 0;}
 
@@ -301,9 +337,22 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
 
   <div class="duty-grid sec-gap" id="dutyGrid"></div>
 
-  <div class="sec-title"><span>التقويم</span><span class="line"></span></div>
-  <p class="cal-caption">اختر المناوبة لتلوين أيام دوامها بالتقويم — أو اضغط أي يوم مباشرة لمعرفة المناوبة المداومة في ذلك اليوم.</p>
-  <div class="team-select" id="teamSelect"></div>
+  <div class="sec-title">
+    <span>التقويم</span><span class="line"></span>
+    <button type="button" class="vac-open-btn" id="vacToggleBtn">🏖️ احسب إجازتي</button>
+  </div>
+
+  <div class="vac-panel" id="vacPanel" style="display:none;">
+    <p class="cal-caption">اختر المناوبة وعدد أيام الإجازة، ثم اضغط يوم البداية بالتقويم أدناه.</p>
+    <div class="team-select" id="teamSelect"></div>
+
+    <div class="vac-box" id="vacBox">
+      <label class="vac-label">عدد أيام الإجازة</label>
+      <input type="number" id="vacDays" min="1" placeholder="مثال: 7" disabled>
+      <p class="vac-hint" id="vacHint">اختر المناوبة أولًا، ثم اضغط يوم بداية الإجازة بالتقويم أدناه</p>
+    </div>
+    <div class="vac-result" id="vacResult" style="display:none;"></div>
+  </div>
 
   <button type="button" class="date-toggle open" id="dateToggle">
     <span id="dateToggleText"></span><span class="arrow">▾</span>
@@ -493,6 +542,8 @@ let pickedDateStr = null;
 let hijriAnchor = null;
 let calMode = 'hijri';
 let selectedTeam = null;
+let vacationStart = null;
+let vacationDays = null;
 
 function hijriParts(date){
   try{
@@ -583,14 +634,25 @@ function renderCalendar(){
       const isOn = onDutyTeam(date) === selectedTeam;
       cell.style.background = isOn ? PHASE_COLOR['صباح'].bg : 'var(--c-off-bg)';
     }
+    if(selectedTeam && vacationStart && vacationDays){
+      const vEnd = addDays(vacationStart, vacationDays - 1);
+      if(date.getTime() >= vacationStart.getTime() && date.getTime() <= vEnd.getTime()){
+        cell.classList.add('in-vacation');
+      }
+    }
     if(stripTime(date).getTime() === today.getTime()) cell.classList.add('today');
     if(pickedDateStr === dateStr) cell.classList.add('picked');
     cell.textContent = i + 1;
     cell.addEventListener('click', ()=>{
       pickedDateStr = dateStr;
+      if(selectedTeam){
+        vacationStart = date;
+        updateVacBox();
+        updateVacResult();
+      }
       renderCalendar();
       showDayDetails(date);
-      closeCalPop();
+      if(!selectedTeam) closeCalPop();
     });
     grid.appendChild(cell);
   }
@@ -642,12 +704,68 @@ function renderTeamSelect(){
     btn.innerHTML = `<b>مناوبة ${g}</b>`;
     btn.addEventListener('click', ()=>{
       selectedTeam = (selectedTeam === g) ? null : g;
+      vacationStart = null;
+      vacationDays = null;
+      const vacInput = document.getElementById('vacDays');
+      if(vacInput) vacInput.value = '';
       renderTeamSelect();
+      updateVacBox();
+      updateVacResult();
       renderCalendar();
     });
     wrap.appendChild(btn);
   });
 }
+
+function updateVacBox(){
+  const input = document.getElementById('vacDays');
+  const hint = document.getElementById('vacHint');
+  if(!input || !hint) return;
+  if(!selectedTeam){
+    input.disabled = true;
+    hint.textContent = 'اختر المناوبة أولًا، ثم اضغط يوم بداية الإجازة بالتقويم أدناه';
+  }else{
+    input.disabled = false;
+    hint.textContent = vacationStart
+      ? 'اضغط يومًا آخر بالتقويم لتغيير تاريخ البداية'
+      : 'اضغط يوم بداية الإجازة بالتقويم أدناه';
+  }
+}
+
+function updateVacResult(){
+  const box = document.getElementById('vacResult');
+  if(!box) return;
+  if(!selectedTeam || !vacationStart || !vacationDays){
+    box.style.display = 'none';
+    return;
+  }
+  const end = addDays(vacationStart, vacationDays - 1);
+  box.innerHTML = `
+    <div>الإجازة: <b>${vacationDays}</b> ${vacationDays===1?'يوم':'أيام'} — مناوبة ${selectedTeam}</div>
+    <div style="margin-top:6px;">من <b>${vacationStart.toLocaleDateString(GREG_LOCALE,{day:'numeric',month:'long',year:'numeric'})}</b>
+      <br><span style="font-size:10.5px;color:var(--muted);">${hijriFull(vacationStart)}</span></div>
+    <div style="margin-top:6px;">إلى <b>${end.toLocaleDateString(GREG_LOCALE,{day:'numeric',month:'long',year:'numeric'})}</b>
+      <br><span style="font-size:10.5px;color:var(--muted);">${hijriFull(end)}</span></div>
+  `;
+  box.style.display = 'block';
+}
+
+document.getElementById('vacDays').addEventListener('input', ()=>{
+  const v = parseInt(document.getElementById('vacDays').value, 10);
+  vacationDays = (v && v > 0) ? v : null;
+  updateVacBox();
+  updateVacResult();
+  renderCalendar();
+});
+
+document.getElementById('vacToggleBtn').addEventListener('click', ()=>{
+  const panel = document.getElementById('vacPanel');
+  const btn = document.getElementById('vacToggleBtn');
+  const open = panel.style.display !== 'none';
+  panel.style.display = open ? 'none' : 'block';
+  btn.classList.toggle('open', !open);
+  btn.textContent = open ? '🏖️ احسب إجازتي' : '✕ إغلاق';
+});
 
 document.getElementById('dateToggle').addEventListener('click', ()=>{
   const pop = document.getElementById('calPop');
@@ -690,6 +808,7 @@ renderDutyCards();
 renderTimeline();
 renderClock();
 renderTeamSelect();
+updateVacBox();
 initCalendarToToday();
 renderCalendar();
 setInterval(()=>{ renderTimeline(); renderDutyCards(); }, 60000);
