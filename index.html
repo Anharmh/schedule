@@ -206,6 +206,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
 }
 
 #view-shifts .vac-panel{margin-bottom:10px;}
+#view-shifts .vac-reset-btn{
+  display:block;margin:12px auto 14px;background:transparent;border:none;
+  color:var(--muted);font-family:'Cairo',sans-serif;font-size:11.5px;font-weight:700;
+  text-decoration:underline;cursor:pointer;padding:4px;
+}
+#view-shifts .vac-reset-btn:hover{color:var(--text);}
 
 #view-shifts .vac-box{
   max-width:380px;margin:0 auto 14px;
@@ -380,6 +386,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:36px;}
       </div>
     </div>
   </div>
+
+  <button type="button" class="vac-reset-btn" id="vacResetBtn" style="display:none;">↩ رجوع لإعادة التقويم كالسابق</button>
 
   <div class="day-details" id="dayDetails"></div>
 
@@ -742,10 +750,10 @@ function updateVacResult(){
   const end = addDays(vacationStart, vacationDays - 1);
   box.innerHTML = `
     <div>الإجازة: <b>${vacationDays}</b> ${vacationDays===1?'يوم':'أيام'} — مناوبة ${selectedTeam}</div>
-    <div style="margin-top:6px;">من <b>${vacationStart.toLocaleDateString(GREG_LOCALE,{day:'numeric',month:'long',year:'numeric'})}</b>
-      <br><span style="font-size:10.5px;color:var(--muted);">${hijriFull(vacationStart)}</span></div>
-    <div style="margin-top:6px;">إلى <b>${end.toLocaleDateString(GREG_LOCALE,{day:'numeric',month:'long',year:'numeric'})}</b>
-      <br><span style="font-size:10.5px;color:var(--muted);">${hijriFull(end)}</span></div>
+    <div style="margin-top:6px;">من <b>${hijriFull(vacationStart)}</b>
+      <br><span style="font-size:10.5px;color:var(--muted);">${vacationStart.toLocaleDateString(GREG_LOCALE,{day:'numeric',month:'long',year:'numeric'})}</span></div>
+    <div style="margin-top:6px;">إلى <b>${hijriFull(end)}</b>
+      <br><span style="font-size:10.5px;color:var(--muted);">${end.toLocaleDateString(GREG_LOCALE,{day:'numeric',month:'long',year:'numeric'})}</span></div>
   `;
   box.style.display = 'block';
 }
@@ -761,10 +769,24 @@ document.getElementById('vacDays').addEventListener('input', ()=>{
 document.getElementById('vacToggleBtn').addEventListener('click', ()=>{
   const panel = document.getElementById('vacPanel');
   const btn = document.getElementById('vacToggleBtn');
+  const resetBtn = document.getElementById('vacResetBtn');
   const open = panel.style.display !== 'none';
   panel.style.display = open ? 'none' : 'block';
+  resetBtn.style.display = open ? 'none' : 'block';
   btn.classList.toggle('open', !open);
   btn.textContent = open ? '🏖️ احسب إجازتي' : '✕ إغلاق';
+});
+
+document.getElementById('vacResetBtn').addEventListener('click', ()=>{
+  selectedTeam = null;
+  vacationStart = null;
+  vacationDays = null;
+  const vacInput = document.getElementById('vacDays');
+  if(vacInput) vacInput.value = '';
+  renderTeamSelect();
+  updateVacBox();
+  updateVacResult();
+  renderCalendar();
 });
 
 document.getElementById('dateToggle').addEventListener('click', ()=>{
